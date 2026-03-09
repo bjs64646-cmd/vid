@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Spring Break Surprise</title>
+
+<style>
+body{
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+.scene{
+position:absolute;
+width:100%;
+top:40%;
+opacity:0;
+font-size:50px;
+transition:opacity 1s;
+}
+
+.reveal{
+font-size:70px;
+color:gold;
+}
+
+img{
+width:70%;
+border-radius:12px;
+box-shadow:0 0 25px rgba(255,255,255,.4);
+}
+
+button{
+padding:20px 40px;
+font-size:22px;
+background:#ff3b3b;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+margin-top:40vh;
+}
+
+.glitch{
+animation:glitch 0.3s infinite;
+}
+
+@keyframes glitch{
+0%{transform:translate(2px,0)}
+50%{transform:translate(-2px,0)}
+100%{transform:translate(2px,0)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button onclick="start()">PLAY SURPRISE</button>
+
+<div id="s1" class="scene glitch">
+GRAYSON<br>JAMESON<br>BAILEY
+</div>
+
+<div id="s2" class="scene">
+SPRING BREAK IS COMING...
+</div>
+
+<div id="s3" class="scene">
+Maybe Hawaii? 🌴
+</div>
+
+<div id="s4" class="scene">
+Maybe Disney? 🎢
+</div>
+
+<div id="s5" class="scene">
+NOPE 😆
+</div>
+
+<div id="s6" class="scene">
+We're going somewhere legendary...
+</div>
+
+<div id="s7" class="scene reveal">
+WILLIAMSBURG VIRGINIA!!!
+</div>
+
+<div id="photos" class="scene">
+<img id="pic">
+</div>
+
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c7a8d7f0f.mp3"></audio>
+
+<script>
+
+let scenes=["s1","s2","s3","s4","s5","s6","s7","photos"];
+
+let images=[
+"https://upload.wikimedia.org/wikipedia/commons/2/2f/Colonial_Williamsburg_Duke_of_Gloucester_Street.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/8/8f/Colonial_Williamsburg_horse_carriage.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/6/6e/Colonial_Williamsburg_cannon.jpg",
+"https://upload.wikimedia.org/wikipedia/commons/7/73/Colonial_Williamsburg_street.jpg"
+];
+
+let i=0;
+let p=0;
+
+function start(){
+
+document.querySelector("button").style.display="none";
+document.getElementById("music").play();
+
+nextScene();
+
+}
+
+function nextScene(){
+
+if(i>0)
+document.getElementById(scenes[i-1]).style.opacity=0;
+
+if(i<scenes.length){
+
+document.getElementById(scenes[i]).style.opacity=1;
+
+if(scenes[i]=="photos")
+photoLoop();
+
+i++;
+
+setTimeout(nextScene,3500);
+
+}
+
+}
+
+function photoLoop(){
+
+let pic=document.getElementById("pic");
+
+setInterval(()=>{
+
+pic.src=images[p];
+
+p++;
+
+if(p>=images.length)
+p=0;
+
+},1200)
+
+}
+
+</script>
+
+</body>
+</html>
